@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# macOS: prefer CLT git when Xcode license blocks /usr/bin/git
+export PATH="/Library/Developer/CommandLineTools/usr/bin:${PATH}"
+
 cd "$(dirname "$0")/.."
+
+gh auth setup-git
 
 if ! git rev-parse --git-dir >/dev/null 2>&1; then
   git init -b main
