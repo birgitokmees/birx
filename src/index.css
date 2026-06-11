@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* Warm stone & terracotta — human, outdoors, café-light; not generic SaaS indigo */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-ink: #131110;
+  --color-ink-elevated: #1a1714;
+  --color-panel: #221e1b;
+  --color-panel-hover: #2b2622;
+
+  --color-accent: #c97856;
+  --color-accent-hover: #db8f6d;
+  --color-accent-pressed: #a86142;
+  --color-accent-soft: #f0c9b0;
+  --color-accent-muted: #9a6b52;
+
+  --color-sage: #7d9b81;
+  --color-sage-soft: #b5cdb8;
+  --color-honey: #d4a574;
+  --color-sky: #7ba3b0;
+
+  --color-warm-50: #f7f2ec;
+  --color-warm-100: #e8dfd6;
+  --color-warm-200: #cfc3b6;
+  --color-warm-300: #b0a498;
+  --color-warm-400: #918880;
+  --color-warm-500: #736b64;
+  --color-warm-600: #574f49;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-ink);
+  color: var(--color-warm-50);
+}
+
+@layer components {
+  .page-shell {
+    @apply relative min-h-full px-4 py-8 sm:px-8 lg:px-10 max-w-5xl mx-auto;
+  }
+
+  .ambient-bg {
+    @apply pointer-events-none fixed inset-0 overflow-hidden -z-10;
+  }
+
+  .ambient-orb {
+    @apply absolute rounded-full blur-3xl opacity-30 motion-reduce:opacity-20;
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-warm-50/8 bg-panel/80 backdrop-blur-xl;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-panel-interactive {
+    @apply rounded-2xl border border-warm-50/8 bg-panel/80 backdrop-blur-xl transition-all duration-300 motion-reduce:transition-none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-panel-interactive:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
+    box-shadow: 0 12px 40px color-mix(in srgb, var(--color-accent) 14%, transparent);
+  }
+
+  .icon-box {
+    @apply flex items-center justify-center rounded-xl border border-accent/25 bg-accent/12;
+  }
+
+  .option-btn {
+    @apply rounded-xl border border-warm-50/10 bg-warm-50/3 text-warm-100 text-sm transition-all duration-200;
+    @apply hover:border-accent/30 hover:bg-warm-50/6;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50;
+  }
+
+  .option-btn-active {
+    @apply bg-accent/20 border-accent/40 text-accent-soft;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-br from-warm-50 via-accent-soft to-accent bg-clip-text text-transparent;
+  }
+
+  .section-label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-accent/90;
+  }
+
+  .nav-pill {
+    @apply flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200;
+    @apply text-warm-400 hover:bg-warm-50/4 hover:text-warm-50;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50;
+  }
+
+  .nav-pill-active {
+    @apply bg-accent/14 text-accent-soft;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium;
+    @apply bg-accent text-ink shadow-lg transition-colors duration-200;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--color-accent) 35%, transparent);
+    @apply hover:bg-accent-hover;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-soft focus-visible:ring-offset-2 focus-visible:ring-offset-ink;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium;
+    @apply border border-warm-50/10 bg-warm-50/4 text-warm-50;
+    @apply hover:bg-warm-50/8 hover:border-warm-50/15 transition-all duration-200;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-warm-50/10 bg-warm-50/4 px-3 py-1 text-xs font-medium text-warm-200;
+  }
+
+  .chip-accent {
+    @apply border-accent/35 bg-accent/12 text-accent-soft;
+  }
+
+  .text-link {
+    @apply text-accent hover:text-accent-hover underline-offset-2 hover:underline transition-colors;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm;
+  }
+
+  .divider-glow {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-accent/35 to-transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
