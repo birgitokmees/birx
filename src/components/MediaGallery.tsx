@@ -10,6 +10,7 @@ import {
   type MediaCategory,
   type MediaItem,
 } from '../data/media'
+import { assetUrl } from '../lib/assetUrl'
 
 type Props = {
   showPhotos?: boolean
@@ -87,7 +88,7 @@ export function MediaGallery({
                 className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/[0.08] bg-panel/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <img
-                  src={item.image}
+                  src={assetUrl(item.image!)}
                   alt={loc(item.alt)}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none"
                   loading="lazy"
@@ -140,7 +141,7 @@ export function MediaGallery({
               <X className="w-5 h-5" />
             </button>
             <img
-              src={lightbox.image}
+              src={assetUrl(lightbox.image)}
               alt={loc(lightbox.alt)}
               className="w-full max-h-[70vh] object-contain rounded-2xl ring-1 ring-white/10"
             />

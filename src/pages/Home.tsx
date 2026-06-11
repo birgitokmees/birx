@@ -19,6 +19,7 @@ import { SectionHeading } from '../components/ui/SectionHeading'
 import { StorySection } from '../components/StorySection'
 import { ProjectCard } from '../components/ProjectCard'
 import { EntityLink } from '../components/EntityLink'
+import { assetUrl } from '../lib/assetUrl'
 
 export function Home() {
   const { tx, loc } = useLanguage()
@@ -87,7 +88,7 @@ export function Home() {
           <div className="relative min-h-[280px] lg:min-h-full">
             <div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-transparent to-honey/10" />
             <img
-              src="/media/stone-lookout.png"
+              src={assetUrl('/media/stone-lookout.png')}
               alt={loc({
                 et: 'Birgit Okmees — kommunikatsiooni ja tööandja brändingu ekspert',
                 en: 'Birgit Okmees — communications and employer branding expert',
