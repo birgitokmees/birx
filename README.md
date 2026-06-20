@@ -25,6 +25,22 @@ npm run build
 npm run preview
 ```
 
+## Deploy (Cloudflare Pages)
+
+Live site: [birx.pages.dev](https://birx.pages.dev)
+
+Pushes to `main` deploy via GitHub Actions. Add these repository secrets:
+
+- `CLOUDFLARE_API_TOKEN` — Cloudflare API token with **Cloudflare Pages → Edit**
+- `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare account ID
+
+Manual deploy from your machine (requires `wrangler login`):
+
+```bash
+npm run build
+npx wrangler pages deploy dist --project-name=birx
+```
+
 ## Pages
 
 - **Home** — profile summary, achievements, projects, frameworks, tools
